@@ -1,0 +1,22 @@
+{
+  "$schema": "preset.schema.json",
+  "comment": "Grinder-style spark jet plus one impact burst at 1.0 s. Sparks: fast, short-lived, streaked, bouncing.",
+  "name": "sparks_burst",
+  "seed": 11,
+  "fps": 24,
+  "substeps": 4,
+  "camera": {"position": [0.0, 0.55, 2.6], "target": [0.0, 0.45, 0.0], "vfov": 35, "aperture": 0.01},
+  "render": {"background": [0.03, 0.028, 0.035], "bloom": 0.45, "shutter_angle": 180, "exposure": 1.0},
+  "colliders": [{"type": "plane", "height": 0.0, "restitution": 0.35, "friction": 0.25}],
+  "emitters": [
+    {"name": "jet", "shape": {"type": "point", "position": [-0.75, 0.55, 0.0]}, "rate": 380,
+     "speed": [1.8, 3.6], "direction": [1.0, 0.35, 0.0], "spread_deg": 16, "life": [0.25, 0.8],
+     "size": [0.003, 0.006], "drag": {"model": "quadratic", "terminal_speed": [6, 11]},
+     "style": {"kind": "spark", "intensity": 3.0, "fade_in": 0, "fade_out": 0.15}},
+    {"name": "impact", "shape": {"type": "sphere", "position": [0.35, 0.35, 0.0], "radius": 0.02},
+     "bursts": [{"time": 1.0, "count": 450}], "speed": [0.8, 3.8], "direction": [0.0, 1.0, 0.0],
+     "spread_deg": 110, "life": [0.3, 1.1], "size": [0.003, 0.007],
+     "drag": {"model": "quadratic", "terminal_speed": [5, 10]},
+     "style": {"kind": "spark", "intensity": 3.0, "fade_in": 0, "fade_out": 0.2}}
+  ]
+}

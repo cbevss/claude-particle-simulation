@@ -1,0 +1,20 @@
+{
+  "$schema": "preset.schema.json",
+  "comment": "Motes hanging in a light shaft. Prewarmed, slow, shallow depth of field, lit only inside the beam.",
+  "name": "dust_motes",
+  "seed": 3,
+  "fps": 24,
+  "substeps": 1,
+  "prewarm": 6.0,
+  "curl": {"strength": 0.035, "scale": 0.35, "octaves": 2, "evolve_hz": 0.08, "drift": [0.02, 0.005, 0]},
+  "camera": {"position": [0.0, 0.0, 1.6], "target": [0.0, 0.0, 0.0], "vfov": 32, "focus": 1.6, "aperture": 0.06},
+  "render": {"background": [0.035, 0.032, 0.03], "bloom": 0.25},
+  "emitters": [
+    {"name": "motes", "shape": {"type": "box", "position": [0, 0, 0], "size": [2.2, 1.4, 1.4]},
+     "rate": 260, "speed": [0.0, 0.01], "direction": [0, 1, 0], "spread_deg": 180,
+     "life": [4, 8], "size": [0.0015, 0.006], "drag": {"model": "linear", "response_time": 0.3},
+     "gravity_scale": 0.0,
+     "style": {"kind": "dot", "colour": [1.0, 0.9, 0.74], "intensity": 3.0, "fade_in": 1.0, "fade_out": 1.0,
+               "beam": {"point": [0.1, 0.1, 0.0], "direction": [0.5, -0.85, 0.0], "radius": 0.22}}}
+  ]
+}

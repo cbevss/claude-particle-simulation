@@ -1,0 +1,14 @@
+{
+  "name": "particle-confetti-three",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

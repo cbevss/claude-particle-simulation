@@ -1,0 +1,28 @@
+{
+  "$schema": "preset.schema.json",
+  "comment": "Two cannons fire upward, flakes slow to paper terminal speed and drift down. Frame stays clear in the centre.",
+  "name": "confetti_drop",
+  "seed": 5,
+  "fps": 24,
+  "substeps": 3,
+  "curl": {"strength": 0.35, "scale": 0.6, "octaves": 2, "evolve_hz": 0.25},
+  "camera": {"position": [0.0, 1.3, 4.6], "target": [0.0, 1.25, 0.0], "vfov": 36, "focus": 4.6, "aperture": 0.03},
+  "render": {"background": [0.075, 0.085, 0.13], "shutter_angle": 180, "light": [0.3, 0.7, 0.65]},
+  "colliders": [{"type": "plane", "height": 0.0, "restitution": 0.05, "friction": 0.8}],
+  "emitters": [
+    {"name": "left_cannon", "shape": {"type": "disc", "position": [-1.6, 0.05, 0.0], "radius": 0.08},
+     "bursts": [{"time": 0.1, "count": 260}], "speed": [4.5, 13.0], "direction": [0.32, 1.0, 0.0],
+     "spread_deg": 20, "life": [5, 7], "size": [0.035, 0.055], "spin": [3, 12],
+     "drag": {"model": "quadratic", "terminal_speed": [0.8, 1.4],
+              "launch_terminal_speed": [4.0, 8.0], "launch_time": 0.8},
+     "style": {"kind": "flake", "aspect": 0.55, "fade_in": 0, "fade_out": 0.5,
+               "palette": [[0.95, 0.76, 0.24], [0.9, 0.9, 0.93], [0.86, 0.28, 0.35], [0.25, 0.62, 0.74]]}},
+    {"name": "right_cannon", "shape": {"type": "disc", "position": [1.6, 0.05, 0.0], "radius": 0.08},
+     "bursts": [{"time": 0.25, "count": 260}], "speed": [4.5, 13.0], "direction": [-0.32, 1.0, 0.0],
+     "spread_deg": 20, "life": [5, 7], "size": [0.035, 0.055], "spin": [3, 12],
+     "drag": {"model": "quadratic", "terminal_speed": [0.8, 1.4],
+              "launch_terminal_speed": [4.0, 8.0], "launch_time": 0.8},
+     "style": {"kind": "flake", "aspect": 0.55, "fade_in": 0, "fade_out": 0.5,
+               "palette": [[0.95, 0.76, 0.24], [0.9, 0.9, 0.93], [0.86, 0.28, 0.35], [0.25, 0.62, 0.74]]}}
+  ]
+}

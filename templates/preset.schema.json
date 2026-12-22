@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Particle preset for particle_sim.py and particle_render.py",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["emitters"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "comment": {"type": "string"},
+    "name": {"type": "string"},
+    "seed": {"type": "integer", "minimum": 0},
+    "fps": {"type": "number", "exclusiveMinimum": 0},
+    "substeps": {"type": "integer", "minimum": 1},
+    "prewarm": {"type": "number", "minimum": 0, "description": "seconds simulated before frame 1"},
+    "gravity": {"$ref": "#/$defs/vec3"},
+    "wind": {"$ref": "#/$defs/vec3"},
+    "curl": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "strength": {"type": "number", "minimum": 0, "description": "RMS speed of the first octave, m/s"},
+        "scale": {"type": "number", "exclusiveMinimum": 0, "description": "largest eddy size, m"},
+        "octaves": {"type": "integer", "minimum": 1, "maximum": 6},
+        "gain": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "drift": {"$ref": "#/$defs/vec3"},
+        "evolve_hz": {"type": "number", "minimum": 0},
+        "floor": {"type": ["number", "null"]}
+      }
+    },
+    "colliders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type"],
+        "properties": {
+          "type": {"enum": ["plane", "sphere"]},
+          "height": {"type": "number"},
+          "center": {"$ref": "#/$defs/vec3"},
+          "radius": {"type": "number", "exclusiveMinimum": 0},
+          "restitution": {"type": "number", "minimum": 0, "maximum": 1},
+          "friction": {"type": "number", "minimum": 0},
+          "rest_speed": {"type": "number", "minimum": 0},
+          "die": {"type": "boolean"}
+        }
+      }
+    },
+    "emitters": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/emitter"}},
+    "camera": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "position": {"$ref": "#/$defs/vec3"},
+        "target": {"$ref": "#/$defs/vec3"},
+        "vfov": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180},
+        "focus": {"type": ["number", "null"]},
+        "aperture": {"type": "number", "minimum": 0, "description": "lens aperture diameter, m"}
+      }
+    },
+    "render": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "background": {"$ref": "#/$defs/vec3"},
+        "exposure": {"type": "number", "minimum": 0},
+        "bloom": {"type": "number", "minimum": 0},
+        "shutter_angle": {"type": "number", "minimum": 0, "maximum": 360},
+        "light": {"$ref": "#/$defs/vec3"}
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "range": {
+      "oneOf": [
+        {"type": "number"},
+        {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+      ]
+    },
+    "emitter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "comment": {"type": "string"},
+        "name": {"type": "string"},
+        "shape": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": {"enum": ["point", "box", "sphere", "disc", "line"]},
+            "position": {"$ref": "#/$defs/vec3"},
+            "size": {"$ref": "#/$defs/vec3"},
+            "radius": {"type": "number"},
+            "from": {"$ref": "#/$defs/vec3"},
+            "to": {"$ref": "#/$defs/vec3"}
+          }
+        },
+        "rate": {"type": "number", "minimum": 0},
+        "bursts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["time", "count"],
+            "properties": {"time": {"type": "number", "minimum": 0}, "count": {"type": "integer", "minimum": 0}}
+          }
+        },
+        "start": {"type": "number"},
+        "end": {"type": ["number", "null"]},
+        "speed": {"$ref": "#/$defs/range"},
+        "direction": {"$ref": "#/$defs/vec3"},
+        "spread_deg": {"type": "number", "minimum": 0, "maximum": 180},
+        "life": {"$ref": "#/$defs/range"},
+        "size": {"$ref": "#/$defs/range"},
+        "drag": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model": {"enum": ["none", "linear", "quadratic"]},
+            "terminal_speed": {"$ref": "#/$defs/range"},
+            "response_time": {"$ref": "#/$defs/range"},
+            "launch_terminal_speed": {"$ref": "#/$defs/range"},
+            "launch_time": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "gravity_scale": {"type": "number"},
+        "curl_scale": {"type": "number"},
+        "spin": {"$ref": "#/$defs/range"},
+        "path": {
+          "type": ["array", "null"],
+          "items": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+          "description": "emitter translation keyframes [time, x, y, z]"
+        },
+        "max_alive": {"type": "integer", "minimum": 0},
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"enum": ["dot", "spark", "flake"]},
+            "colour": {"$ref": "#/$defs/vec3"},
+            "palette": {"type": "array", "items": {"$ref": "#/$defs/vec3"}, "minItems": 1},
+            "intensity": {"type": "number", "minimum": 0},
+            "fade_in": {"type": "number", "minimum": 0},
+            "fade_out": {"type": "number", "minimum": 0},
+            "aspect": {"type": "number", "exclusiveMinimum": 0},
+            "glint": {"type": "number", "minimum": 0},
+            "beam": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["point", "direction", "radius"],
+              "properties": {
+                "point": {"$ref": "#/$defs/vec3"},
+                "direction": {"$ref": "#/$defs/vec3"},
+                "radius": {"type": "number", "exclusiveMinimum": 0}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

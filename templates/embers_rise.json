@@ -1,0 +1,24 @@
+{
+  "$schema": "preset.schema.json",
+  "comment": "Embers carried up by hot air, 9:16. gravity_scale -1 with linear drag makes terminal_speed the rise speed. A pop on frame 75 is the peak; emission stops early so the frame clears for the end card.",
+  "name": "embers_rise",
+  "seed": 14,
+  "fps": 30,
+  "substeps": 2,
+  "prewarm": 2.0,
+  "curl": {"strength": 0.22, "scale": 0.4, "octaves": 2, "evolve_hz": 0.3, "drift": [0, 0.5, 0]},
+  "camera": {"position": [0.0, 0.8, 3.0], "target": [0.0, 0.8, 0.0], "vfov": 32, "focus": 3.0, "aperture": 0.05},
+  "render": {"background": [0.045, 0.03, 0.028], "bloom": 0.4, "shutter_angle": 180},
+  "emitters": [
+    {"name": "embers", "shape": {"type": "box", "position": [0, -0.12, 0], "size": [0.7, 0.05, 1.2]},
+     "rate": 45, "end": 2.6, "speed": [0.2, 0.9], "direction": [0, 1, 0], "spread_deg": 25,
+     "life": [0.8, 2.2], "size": [0.003, 0.009], "drag": {"model": "linear", "terminal_speed": [0.35, 0.9]},
+     "gravity_scale": -1.0,
+     "style": {"kind": "spark", "intensity": 2.2, "fade_in": 0.1, "fade_out": 0.5}},
+    {"name": "pop", "shape": {"type": "sphere", "position": [0, -0.02, 0], "radius": 0.1},
+     "bursts": [{"time": 2.4666667, "count": 130}], "speed": [0.6, 3.0], "direction": [0, 1, 0],
+     "spread_deg": 40, "life": [0.4, 2.0], "size": [0.003, 0.008],
+     "drag": {"model": "linear", "terminal_speed": [0.4, 1.0]}, "gravity_scale": -1.0,
+     "style": {"kind": "spark", "intensity": 2.6, "fade_in": 0, "fade_out": 0.5}}
+  ]
+}
